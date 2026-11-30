@@ -58,7 +58,8 @@ Claude project ("Class tools") and is opened from the Class Prep page as `name-t
   - shows a **← Back to Class Prep** button that returns to the Prep page that opened it (its file name comes in `ret=`);
   - puts the class list handed over from Class Prep (`prep.tagsHandoff` in the browser) in by itself once a teacher
     is signed in and the tour is closed;
-  - after printing, shows "Name tags printed, going back to Class Prep…" and goes back;
+  - after printing, asks "Name tags printed. Go back to Class Prep for the next step?" with **Back to Class Prep** and
+    **Stay here** buttons. It never goes back by itself (since 30 Nov 2026);
   - hides **💻 Get the desktop app** (it doesn't apply inside the downloaded folder).
 - **When `index.html` changes,** the Class tools project redoes these steps (its notes have the recipe). Opened
   without `?from=prep`, the copy behaves exactly like the offline file.
@@ -66,7 +67,7 @@ Claude project ("Class tools") and is opened from the Class Prep page as `name-t
   class list disappear.
 - **Since 23 Nov 2026 the Class Prep code is also in `index.html` itself** (right after the last `load();`), so Class
   Prep can open this website directly: `…/Name-tag-generator-/?from=prep#prep=<class list>` in a new tab. There the
-  class list comes in from the link, **← Back to Class Prep** (and the automatic return after printing) closes the tab
+  class list comes in from the link, **← Back to Class Prep** (and the **Back to Class Prep** button in the question after printing) closes the tab
   and tells the Prep page the tags are done (`postMessage({type:'prep:tagsDone'})`). Without `?from=prep` nothing
   of it runs, so teachers who open the site normally see no change.
 
@@ -309,5 +310,6 @@ Things to know when changing the code:
 | 16 Nov 2026 | A teacher listed twice is joined into one; Start can't add the same name twice (PR #20); Grade Prep Station copy brought up to the current `index.html` with its Class Prep code added at the end; Online homework moving into the TOPIA Helper menu; this handover updated |
 | 23 Nov 2026 | Each teacher chooses their own watermark animal (58 drawings, English or Korean names) |
 | 27 Nov 2026 | Class times ending in :55 show as the next hour (5:55 becomes 6:00) (PR #26) |
+| 30 Nov 2026 | Opened from Class Prep: after printing it asks before going back (Back to Class Prep / Stay here), no automatic return |
 
 The pull requests on GitHub have the details of each change.
