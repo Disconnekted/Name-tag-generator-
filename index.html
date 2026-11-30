@@ -2688,7 +2688,7 @@ setLayout();
 load(); // signs the same teacher back in after a reload, otherwise asks who's using the tool
 
 /* Opened from the Class Prep Station (?from=prep, a teacher-prep page in the "Class tools" project):
-   the class list handed over comes in by itself, a "Back to Class Prep" button shows, and after printing it goes back.
+   the class list handed over comes in by itself, a "Back to Class Prep" button shows, and after printing it asks whether to go back.
    Works both in the Grade Prep Station's own copy and on this website (Prep opens the site in a new tab and the
    list comes in the link as #prep=...; going back closes this tab). Opened on its own, nothing here runs. */
 (function () {
@@ -2726,12 +2726,11 @@ load(); // signs the same teacher back in after a reload, otherwise asks who's u
     const dt = new DataTransfer(); dt.setData('text/plain', t);
     box.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
   }, 400); setTimeout(() => clearInterval(iv), 30 * 60 * 1000); }
-  let timer = null;
+  // after printing, ask (never go back by itself): the teacher may want to reprint or fix a tag first
   window.addEventListener('afterprint', () => {
     setTimeout(() => {
-      showNotice(L('<b>Name tags printed.</b> Going back to Class Prep for the next step…', '<b>이름표를 인쇄했습니다.</b> 다음 단계를 위해 Class Prep으로 돌아갑니다…'),
-        [[L('Back to Class Prep now', '지금 돌아가기'), back], [L('Stay here', '여기 머물기'), () => { clearTimeout(timer); hideNotice(); }]], 'print');
-      timer = setTimeout(back, 4000);
+      showNotice(L('<b>Name tags printed.</b> Go back to Class Prep for the next step?', '<b>이름표를 인쇄했습니다.</b> 다음 단계를 위해 Class Prep으로 돌아갈까요?'),
+        [[L('Back to Class Prep', 'Class Prep으로 돌아가기'), back], [L('Stay here', '여기 머물기'), hideNotice]], 'print');
     }, 400);
   });
 })();
